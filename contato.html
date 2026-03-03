@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Portfólio</title>
+    <link rel="stylesheet" href="estilo/style.css">
+</head>
+<body>
+    <header>
+        <h1>ENTRE EM CONTATO</h1>
+        <p>Envie uma mensagem e responderei em breve</p>
+    </header>
+
+    <nav>
+        <a href="sobre.html">Sobre mim</a>
+        <a href="formacao.html">Formação</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+
+    <main>
+        <article>
+            <h2>📬 Formulário de Contato</h2>
+            
+            <p>Preencha os campos abaixo para enviar uma mensagem. Todos os campos são obrigatórios.</p>
+
+            <!-- Formulário-->
+            <form id="formContato">
+                <div class="campo-formulario">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" placeholder="seuemail@dominio.com">
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem aqui..."></textarea>
+                </div>
+
+                <!-- Botão com evento onclick -->
+                <button type="button" onclick="validarFormulario()">Enviar Mensagem</button>
+            </form>
+
+            <aside>
+                <h3>💡 Informações</h3>
+                <p>Preencha todos os campos obrigatórios corretamente. Verifique seu e-mail para garantir o retorno. Seus dados não serão compartilhados.</p>
+            </aside>
+
+            <p>Tempo médio de resposta: <strong>24 a 48 horas</strong>.</p>
+        </article>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>Portfólio desenvolvido por <a href="https://www.instagram.com/sidemar7/" target="_blank">Sidemar Raymundo</a> &copy; 2026</p>
+    </footer>
+
+    <!-- JavaScript Interno  -->
+    <script>
+
+
+         /* FUNÇÃO DE VALIDAÇÃO DO FORMULÁRIO*/
+        
+        function validarFormulario() {
+            // Captura os valores dos campos do formulário 
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let mensagem = document.getElementById("mensagem").value;
+            
+            // Validação: verificar se campos estão vazios
+            if (nome === "" || email === "" || mensagem === "") {
+                alert("Por favor, preencha todos os campos obrigatórios!");
+                return false;
+            }
+            
+            // Validação: verificar se o e-mail tem formato válido
+            // Verifica se tem @ e . no e-mail
+            if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+                alert("Por favor, digite um e-mail válido (exemplo: usuario@dominio.com)!");
+                return false;
+            }
+            
+            // Validação: verificar tamanho o minimo do nome
+            if (nome.length < 3) {
+                alert("O nome deve ter pelo menos 3 caracteres!");
+                return false;
+            }
+            
+            // Validação: verificar tamanho mínimo da mensagem 
+            if (mensagem.length < 10) {
+                alert("A mensagem deve ter pelo menos 10 caracteres!");
+                return false;
+            }
+            
+            // Se passou por todas as validações, simula o envio
+            alert("Mensagem enviada com sucesso! Entrarei em contato em breve.");
+            
+            // Limpar os campos do formulário após envio
+            document.getElementById("formContato").reset();
+            
+            return true;
+        }
+    </script>
+</body>
+</html>
